@@ -9,7 +9,7 @@ First of all, grab the latest Raspberry Pi image and burn it to an SD card. Make
 1. Set up a wireless hotspot and connect Pi and laptop.
 2. Set up a `Shared` Network with NetworkManager, connect Pi and tether hotspot to laptop.
 
-I will be covering the second method because the first method is unbearably slow, and also don't really require explanation anyways. The only caveat is that #2 require Linux (and NetworkManager obviously), but you should probably have a spare Linux machine lying around anyways (our main programming laptop as of now dual boots Manjaro and Windows).
+I will be covering the second method because the first method is unbearably slow (in the shop), and also don't really require explanation anyways. The only caveat is that #2 require Linux (and NetworkManager obviously), but you should probably have a spare Linux machine lying around anyways (our main programming laptop as of now dual boots Manjaro and Windows).
 
 First, run `nmtui` and select "Edit a connection". Add an Ethernet connection (or a Shared connection on older versions). Set IPv4 to automatic and IPv6 to Disabled (unless you, future reader, are in the good timeline where IPv6 support doesn't suck). Set `192.168.0.1` to the IPv4 Address and Gateway. Enable "Never use this network for the default route". Go back to the main `nmtui` menu and select "Activate a connection" and select your new Shared connection. You should now be able to connect the Pi and your hotspot tether and it should automatically supply internet to both the laptop and the Pi.
 
@@ -19,7 +19,7 @@ In order to connect to the Pi, you'll need to know the IP address of it. Use a t
 
 We need to do some maintenance before getting started. I like to rename the user and group from `pi` to something more appropriate (like ghscouting), and definitely change the default password for your Pi. In order to change the name, you probably have to log in as `root`, so just enable `PermitRootLogin` in the SSH config, log in as root, change the username with `usermod`, then disable `PermitRootLogin` again. Of course, change the password of the main user with `passwd`. Also change the hostname if you prefer (`hostnamectl set-hostname`, don't forget to edit `/etc/hosts/`)
 
-You should probably upgrade your packages at this point, but this will take literally hours on a hotspot. You're better off just moving on, taking the Pi home and upgrading the packages there. It's not mandatory to continue, but you should do it sooner rather than later to make sure everything is up to date. If you do so, install the following packages as well, as we will be needing them later: `dnsmasq nginx`. Additionally, clone this repo somewhere for later.
+You should probably upgrade your packages at this point, but this will take literally hours on a hotspot. You're better off just moving on, taking the Pi home and upgrading the packages there. It's not mandatory to continue, but you should do it sooner rather than later to make sure everything is up to date. If you do so, install the following packages as well, as we will be needing them later: `dnsmasq nginx python3 python3-venv`. Additionally, install `git` and clone this repo somewhere for later.
 
 ### DHCP server
 
@@ -56,7 +56,16 @@ Time to reboot! You should now be able to connect directly to the Pi as a normal
 
 ### ghScouting
 
-From this point on, you can SSH by just connecting a computer and running `ssh <username>@192.168.0.1`. Beautifully simple, no more remembering IP addresses. Additionally, to get Internet to the Pi you should either use a hotspot tethered over USB (good luck) or just connect to Wi-Fi (standard wpa_supplicant.conf setup). Anyways, we need nginx and this repo, so download them on to the Pi if you haven't yet. You can decide where you want to actually put the repo, I usually just throw it in the main user's home directory (in my case /home/ghscouting/ghscouting). 
+From this point on, you can SSH by just connecting a computer and running `ssh <username>@192.168.0.1`. Beautifully simple, no more remembering IP addresses. Additionally, to get Internet to the Pi you should either use a hotspot tethered over USB (good luck) or just connect to Wi-Fi (standard raspi wifi setup, then delete 192.168.0.1 as the default gateway. Reboot to reset back to normal). Anyways, we need nginx and this repo, so download them on to the Pi if you haven't yet. You can decide where you want to actually put the repo, I usually just throw it in the main user's home directory (in my case /home/ghscouting/ghscouting). 
+
+Now you can create your virtual enviornment! The specifics of each command is out of scope for this (already giant) article, so just run them and hope it works if you don't understand this.
+```
+python3 -m venv venv
+venv/bin/pip3 install -r requirements.txt
+venv/bin/pip3 install uwsgi
+```
+
+
 
 ---
 TO BE CONTINUED
