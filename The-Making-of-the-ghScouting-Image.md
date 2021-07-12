@@ -65,6 +65,16 @@ venv/bin/pip3 install -r requirements.txt
 venv/bin/pip3 install uwsgi
 ```
 
+Now, a quick test run: 
+
+```
+venv/bin/uwsgi --ini ghscouting.ini
+```
+
+Great, let's get to setting up nginx as a proxy server.
+
+# Nginx
+
 
 
 ---
